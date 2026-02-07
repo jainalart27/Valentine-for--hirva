@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: pink;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .container {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      animation: pop 0.8s ease;
+    }
+    @keyframes pop {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+    h1 {
+      font-size: 2rem;
+      color: #ff3366;
+      animation: heartbeat 1.5s infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .btns button {
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    #yes { background: #ff4d79; color: white; }
+    #no { background: #ddd; position: absolute; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Aarzoo, will you be my Valentine? ❤️</h1>
+    <div class="btns">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+  </div>  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+
+    noBtn.addEventListener("mouseover", () => {
+      const randX = Math.random() * (window.innerWidth - 100);
+      const randY = Math.random() * (window.innerHeight - 50);
+      noBtn.style.position = "absolute";
+      noBtn.style.left = randX + "px";
+      noBtn.style.top = randY + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <div style="text-align:center; padding:50px; font-size:2rem; color:#ff3366;">
+          Yay!! ❤️🥰<br><br>You made my day!
+        </div>
+      `;
+    });
+  </script></body>
+</html>
